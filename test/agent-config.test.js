@@ -54,7 +54,7 @@ test('reads an env file, says which variables it found without their values, and
 
 test('takes the settings as written: prefixes as a list or a single value, job types, timeouts, signing secret', async () => {
   agent = await startAgent({
-    yml: { allowed_run_prefixes: 'echo', accept_job_types: ['rerun'], claude_cli_timeout_minutes: 5, gemini_cli_timeout_minutes: 6, signing_secret: '  s  ', audit_log: 'audit.log', ai_model: 'x' },
+    yml: { allowed_run_prefixes: 'echo', accept_job_types: ['rerun'], claude_cli_timeout_minutes: 5, gemini_cli_timeout_minutes: 6, signing_secret: '  s  ', audit_log: 'audit.log' },
   })
   const hello = await agent.waitFor('hello')
   assert.deepEqual(hello.job_types, ['rerun'])
